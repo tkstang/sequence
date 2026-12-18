@@ -1,22 +1,10 @@
 <!-- OAT tools -->
 ## Tool Packs
 
-- **Skills directory:** `.agents/skills/`
-- **Discover available skills:** scan `.agents/skills/*/SKILL.md`
+OAT tool packs are user-scoped. Installed OAT skills live under `~/.agents/skills/`. Install a pack with `oat tools install <pack> --scope user` and locate a skill's scope, version, and provider views with `oat tools info <name>`. Repository-owned skills stay in this repo under `.agents/skills/` (`neon-postgres`).
+
 - **Refresh provider views:** `oat sync --scope all`
-- **Update skills to latest versions:** `oat tools update`
-- **User-scoped skills:** `~/.agents/skills/` (core packs installed at user scope)
-
-### Installed Packs
-
-- **core** — Diagnostics and documentation (oat-doctor, oat-docs) _(user scope)_
-- **ideas** — Idea capture and refinement
-- **docs** — Documentation and instruction governance workflows
-- **project-management** — Local backlog, roadmap, and reference doc management (oat-pjm-* skills)
-- **workflows** — Project lifecycle (create, discover, plan, implement, review, complete)
-- **utility** — Standalone utilities (skill authoring, maintainability review, code reviews)
-- **research** — Research, analysis, verification, and synthesis
-- **brainstorm** — Always-on brainstorming entry point with visual companion
+- **Update installed user-scoped skills:** `oat tools update`
 
 ### Workflow Execution Continuation
 
@@ -138,9 +126,9 @@ Instructions are part of the code; maintain them with the behavior they describe
   Keep **References** routing current as scopes change; list canonical rules
   with exact globs and read them before editing matching files. No rules exist yet.
 - After rule changes, use the `oatVersion` recorded in
-  `.oat/sync/manifest.json` (currently `0.1.43`): run
-  `npx @open-agent-toolkit/cli@0.1.43 sync --scope project` and finish with
-  `npx @open-agent-toolkit/cli@0.1.43 sync --scope project --dry-run` showing no
+  `.oat/sync/manifest.json` (currently `0.3.68`): run
+  `npx @open-agent-toolkit/cli@0.3.68 sync --scope project` and finish with
+  `npx @open-agent-toolkit/cli@0.3.68 sync --scope project --dry-run` showing no
   planned changes. Both commands must use that same manifest version; update both
   pins when it changes. Commit canonical rules, tracked generated views, and
   `.oat/sync/manifest.json` together, respecting ignored-output policy. Never
