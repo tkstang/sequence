@@ -73,7 +73,7 @@ is the single most load-bearing piece of the setup — keep `rootDir` derived fr
 
 Replacing the Babel pipeline with the SWC-based `@stylexswc` compiler (which would
 let `apps/web` restore `"type": "module"` and drop the `rootDir` workaround) is a
-scoped spike, tracked as backlog `BL-260622-spike-stylex-swc-plugin`.
+scoped spike.
 
 ## Tests
 
@@ -93,8 +93,7 @@ render without real styles — styling is verified visually in the
 - Use semantic accent tokens (e.g. `color.highlight`) rather than raw hex.
 - Keep explicit `.ts`/`.tsx` extensions on imports, including the token/theme
   files (the `@/styles/*.stylex.ts` alias works; bare extensionless or other
-  unconfigured `@` aliases do not — see the root [`AGENTS.md`](../AGENTS.md) and
-  `bl-3fcf`).
+  unconfigured `@` aliases do not — see the root [`AGENTS.md`](../AGENTS.md)).
 
 ## See also
 

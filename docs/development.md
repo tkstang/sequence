@@ -235,7 +235,7 @@ level when adding `/dev` routes. Verify with `next start` + a `curl` of `/dev*`.
 
 The board currently renders full playing-card SVG assets from
 `apps/web/public/cards` with `object-fit: contain`. A symbolic/physical-board
-rendering exploration is tracked separately as backlog item `bl-821f`.
+rendering exploration is tracked separately.
 
 When making visual changes:
 
