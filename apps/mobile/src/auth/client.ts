@@ -13,7 +13,10 @@ export const AUTH_SECURE_STORE_KEYS = [
 
 export const secureStoreSessionStorage = {
   getItem: (key: string) => SecureStore.getItem(key),
+  getItemAsync: (key: string) => SecureStore.getItemAsync(key),
   setItem: (key: string, value: string) => SecureStore.setItem(key, value),
+  setItemAsync: (key: string, value: string) =>
+    SecureStore.setItemAsync(key, value),
 };
 
 export function getAuthBaseURL(env: ApiEnv = getApiEnv()) {

@@ -12,7 +12,7 @@
     "format": "oxfmt src app.config.ts babel.config.js metro.config.js package.json tsconfig.json"
   },
   "dependencies": {
-    "@better-auth/expo": "1.6.22",
+    "@better-auth/expo": "1.7.16",
     "@expo/metro-runtime": "^57.0.2",
     "@react-native-async-storage/async-storage": "^3.1.1",
     "@sequence/api": "workspace:*",
