@@ -1,10 +1,11 @@
-import { cleanup, render } from '@testing-library/react-native';
+import { act, cleanup, render } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 
 var mockSession: { data: unknown; isPending: boolean } = {
   data: null,
   isPending: false,
 };
+var mockHasCachedSession = false;
 var mockRenderedScreenNames: string[] = [];
 var mockProtectedGuards: boolean[] = [];
 
@@ -43,6 +44,7 @@ jest.mock('../api/client.ts', () => ({
 }));
 
 jest.mock('../auth/client.ts', () => ({
+  hasCachedSession: () => mockHasCachedSession,
   useSession: () => mockSession,
 }));
 
@@ -55,6 +57,7 @@ import RootLayout from '../app/_layout.tsx';
 afterEach(() => {
   cleanup();
   mockSession = { data: null, isPending: false };
+  mockHasCachedSession = false;
   mockRenderedScreenNames = [];
   mockProtectedGuards = [];
 });
@@ -91,5 +94,59 @@ describe('RootLayout protected routing', () => {
       'join/[code]',
       'game/[id]',
     ]);
+  });
+
+  it('mounts no routes until a cached session is restored', async () => {
+    mockHasCachedSession = true;
+    mockSession = { data: null, isPending: true };
+
+    const view = await render(<RootLayout />);
+    expect(mockRenderedScreenNames).toEqual([]);
+
+    mockSession = {
+      data: { user: { email: 'ada@example.test' } },
+      isPending: true,
+    };
+    await view.rerender(<RootLayout />);
+
+    expect(mockRenderedScreenNames).toContain('history');
+    expect(mockRenderedScreenNames).not.toContain('(auth)/login');
+  });
+
+  it('falls back to the auth routes when the cached session is rejected', async () => {
+    mockHasCachedSession = true;
+    mockSession = { data: null, isPending: true };
+    const view = await render(<RootLayout />);
+
+    mockSession = { data: null, isPending: false };
+    await view.rerender(<RootLayout />);
+
+    expect(mockRenderedScreenNames).toContain('(auth)/login');
+  });
+
+  it('stops waiting when the session check hangs', async () => {
+    jest.useFakeTimers();
+    try {
+      mockHasCachedSession = true;
+      mockSession = { data: null, isPending: true };
+      await render(<RootLayout />);
+      expect(mockRenderedScreenNames).toEqual([]);
+
+      await act(async () => {
+        jest.advanceTimersByTime(2_000);
+      });
+
+      expect(mockRenderedScreenNames).toContain('(auth)/login');
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('shows the auth routes while pending when no session is cached', async () => {
+    mockSession = { data: null, isPending: true };
+
+    await render(<RootLayout />);
+
+    expect(mockRenderedScreenNames).toContain('(auth)/login');
   });
 });
