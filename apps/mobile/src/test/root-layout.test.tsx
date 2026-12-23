@@ -1,4 +1,4 @@
-import { cleanup, render } from '@testing-library/react-native';
+import { act, cleanup, render } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 
 var mockSession: { data: unknown; isPending: boolean } = {
@@ -122,6 +122,24 @@ describe('RootLayout protected routing', () => {
     await view.rerender(<RootLayout />);
 
     expect(mockRenderedScreenNames).toContain('(auth)/login');
+  });
+
+  it('stops waiting when the session check hangs', async () => {
+    jest.useFakeTimers();
+    try {
+      mockHasCachedSession = true;
+      mockSession = { data: null, isPending: true };
+      await render(<RootLayout />);
+      expect(mockRenderedScreenNames).toEqual([]);
+
+      await act(async () => {
+        jest.advanceTimersByTime(2_000);
+      });
+
+      expect(mockRenderedScreenNames).toContain('(auth)/login');
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('shows the auth routes while pending when no session is cached', async () => {
