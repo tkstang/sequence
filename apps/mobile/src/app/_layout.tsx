@@ -10,7 +10,7 @@ import {
   createSequenceTRPCClient,
   TRPCProvider,
 } from '../api/client.ts';
-import { useSession } from '../auth/client.ts';
+import { hasCachedSession, useSession } from '../auth/client.ts';
 import { ThemeProvider } from '../theme/theme-provider.tsx';
 
 export default function RootLayout() {
@@ -18,6 +18,15 @@ export default function RootLayout() {
   const [trpcClient] = useState(() => createSequenceTRPCClient());
   const session = useSession();
   const isSignedIn = Boolean(session.data?.user);
+  const [isRestoring, setIsRestoring] = useState(hasCachedSession);
+
+  if (isRestoring && (session.data || !session.isPending)) {
+    setIsRestoring(false);
+  }
+
+  // Mounting the guards before the cached session is back would treat a
+  // signed-in user as signed out and drop the route the app was opened on.
+  if (isRestoring) return null;
 
   return (
     <GestureHandlerRootView style={styles.root}>
