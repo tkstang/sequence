@@ -6,15 +6,33 @@ import { getApiEnv, type ApiEnv } from '../api/env.ts';
 
 export const AUTH_STORAGE_PREFIX = 'sequence.auth';
 export const AUTH_BASE_PATH = '/api/auth';
+const SESSION_CACHE_KEY = `${AUTH_STORAGE_PREFIX}_session_data`;
 export const AUTH_SECURE_STORE_KEYS = [
   `${AUTH_STORAGE_PREFIX}_cookie`,
-  `${AUTH_STORAGE_PREFIX}_session_data`,
+  SESSION_CACHE_KEY,
 ] as const;
 
 export const secureStoreSessionStorage = {
   getItem: (key: string) => SecureStore.getItem(key),
+  getItemAsync: (key: string) => SecureStore.getItemAsync(key),
   setItem: (key: string, value: string) => SecureStore.setItem(key, value),
+  setItemAsync: (key: string, value: string) =>
+    SecureStore.setItemAsync(key, value),
 };
+
+/**
+ * Whether the Expo plugin has a session to restore. It restores asynchronously,
+ * so `useSession()` starts out empty even for a signed-in user. Signing out
+ * leaves `{}` behind, and a signed-out session check leaves `null`.
+ */
+export function hasCachedSession(): boolean {
+  try {
+    const cached = SecureStore.getItem(SESSION_CACHE_KEY);
+    return Boolean(cached) && cached !== '{}' && cached !== 'null';
+  } catch {
+    return false;
+  }
+}
 
 export function getAuthBaseURL(env: ApiEnv = getApiEnv()) {
   return `${env.apiUrl.replace(/\/+$/, '')}${AUTH_BASE_PATH}`;
