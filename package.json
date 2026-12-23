@@ -33,14 +33,27 @@
     "vitest": "^4.1.12"
   },
   "pnpm": {
-    "//": "Force vulnerable transitive build/test tooling up to patched versions (Dependabot GHSA-qx2v-qp2m-jg93, GHSA-67mh-4wv8-2f99, GHSA-g7r4-m6w7-qqqr, GHSA-85c8-ppgw-ccpr, GHSA-5gmw-xhrv-c9v3, GHSA-2p49-hgcm-8545, GHSA-4vpr-x523-8j87, GHSA-w27v-7q3p-w38r, GHSA-mrhx-c7xc-m3w5). All dev-only except zod, whose override catches Better Auth's better-call peer resolution; selectors only lift versions below the fixed range within the same major.",
+    "//": "Force vulnerable transitive build/test tooling up to patched versions (Dependabot GHSA-qx2v-qp2m-jg93, GHSA-67mh-4wv8-2f99, GHSA-g7r4-m6w7-qqqr, GHSA-85c8-ppgw-ccpr, GHSA-5gmw-xhrv-c9v3, GHSA-2p49-hgcm-8545, GHSA-4vpr-x523-8j87, GHSA-w27v-7q3p-w38r, GHSA-mrhx-c7xc-m3w5). zod's override catches Better Auth's better-call peer resolution. Selectors only lift versions below the fixed range within the same major, except minimatch (10.x), css-what and domutils, whose fixes need a newer major that their consumers here were checked against. Also: vite GHSA-p4f5-76q4-ffq7; cross-spawn GHSA-ghv9-86vm-4v8m GHSA-m6qr-m48x-3xhh GHSA-w3gc-668g-rf8f; node-forge GHSA-2g46-22mc-6gwp GHSA-2vgq-wchc-25w7 GHSA-4487-j8r4-4g2f GHSA-4642-5mcj-2rqw GHSA-525v-9gp9-w22h GHSA-5cwg-6vw7-rj6p GHSA-5x38-2vff-x55p GHSA-6889-vf6x-f3g5 GHSA-6cv4-p8m7-4r25 GHSA-6qrw-m8cv-hcxf GHSA-6wvx-3r32-xmcg GHSA-7wch-p9px-956x GHSA-8hrf-8g6f-7xwp GHSA-9wg5-mj3p-v49q GHSA-h46v-rmh6-fq4f GHSA-h6cr-wjv9-3cpp GHSA-hqq3-7jhf-c5jx GHSA-j8rw-jp99-435v GHSA-jc66-7q78-782g GHSA-rhr8-3pm8-cq29 GHSA-w4xr-hqv8-ch44 GHSA-w73w-hhm4-q25p; ws GHSA-37g9-w4hg-h9qr; hono GHSA-3gg2-335m-rxc6 GHSA-46wx-v44x-9hh2 GHSA-4h7h-rv7c-7m2v GHSA-4m76-xfj5-7975 GHSA-fchq-xxfc-3c5m GHSA-h7mg-cq63-vhpq; @hono/node-server GHSA-jpvv-r467-5p4w GHSA-qv5m-9pm6-hqp3; minimatch GHSA-c859-jr93-m5j4 GHSA-g3hv-75wg-m249; css-what GHSA-2xp8-p559-r942 GHSA-4x64-245j-54h4 GHSA-9j36-46c5-8qff; terser GHSA-6jpm-p5cq-9q44; domutils GHSA-qx47-vpjg-465w; semver GHSA-rfgr-cjwv-66j6; glob GHSA-3g3m-2fjr-6pw4 (13.x only).",
     "overrides": {
       "esbuild@<0.28.1": ">=0.28.1",
       "postcss@<8.5.10": ">=8.5.10",
       "tinypool@>=2.0.0 <2.1.2": "2.1.2",
       "svgo@>=3.0.0 <3.3.5": "3.3.5",
       "zod@>=4.0.0 <4.6.6": "4.6.6",
-      "body-parser@>=2.0.0 <2.4.0": "2.4.0"
+      "body-parser@>=2.0.0 <2.4.0": "2.4.0",
+      "vite@>=7.0.0 <7.3.8": "7.3.8",
+      "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
+      "node-forge@<1.4.4": "1.4.4",
+      "ws@>=7.0.0 <7.5.14": "7.5.14",
+      "hono@>=4.0.0 <4.13.26": "4.13.26",
+      "@hono/node-server@>=2.0.0 <2.1.6": "2.1.6",
+      "minimatch@>=7.0.0 <11.0.8": "11.0.8",
+      "css-what@<8.1.0": "8.1.0",
+      "terser@>=5.0.0 <5.51.3": "5.51.3",
+      "domutils@>=3.1.0 <4.1.0": "4.1.0",
+      "glob@>=13.0.0 <13.0.7": "13.0.7",
+      "semver@>=6.0.0 <6.3.2": "6.3.2",
+      "semver@>=7.0.0 <7.8.6": "7.8.6"
     },
     "peerDependencyRules": {
       "allowedVersions": {
