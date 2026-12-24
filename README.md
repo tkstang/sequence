@@ -30,7 +30,7 @@ files, Railway, Vercel, or Neon.
 ## Requirements
 
 - Node from `.nvmrc` (`v26`)
-- pnpm `10.17.0` or newer
+- pnpm `10.34.10` or newer
 - A Postgres/Neon connection string for API work
 - Optional: a Neon test branch connection string for integration and Playwright
   tests
