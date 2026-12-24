@@ -25,11 +25,13 @@ concurrency:
     format('pr-{0}', github.event.pull_request.number) ||
     github.run_id
     }}
+  # Must evaluate to a boolean: a bare `changes.base.ref` yields null or an object
+  # on edits, and GitHub then fails the run without creating jobs.
   cancel-in-progress: >-
     ${{
     github.event_name == 'pull_request' &&
     !github.event.pull_request.draft &&
-    (github.event.action != 'edited' || github.event.changes.base.ref)
+    (github.event.action != 'edited' || github.event.changes.base.ref.from != '')
     }}
 
 jobs:
