@@ -28,7 +28,7 @@ TestFlight in the final operator phase. Canonical commands live in
 
 ## Sequence Project Guidance
 
-- Use Node `v26` from `.nvmrc` and pnpm `10.17.0+`.
+- Use Node `v26` from `.nvmrc` and pnpm `10.34.10+`.
 - Before adding material complexity for a speculative failure mode or unconfirmed
   future need, explain the concrete problem, evidence that it matters, simpler
   alternatives, and implementation and maintenance cost; get the user's buy-in.

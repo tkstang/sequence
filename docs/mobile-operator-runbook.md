@@ -47,7 +47,7 @@ that will build the iOS dev client.
 - macOS with enough disk space for Xcode and at least one iOS Simulator runtime.
 - Apple ID access to install Xcode from the App Store or Apple Developer site.
 - Homebrew or another approved package manager for Watchman and CocoaPods.
-- Repository checkout using Node `v26` from `.nvmrc` and pnpm `10.17.0+`.
+- Repository checkout using Node `v26` from `.nvmrc` and pnpm `10.34.10+`.
 
 ### Steps
 
@@ -107,7 +107,7 @@ watchman --version
 pnpm --filter @sequence/mobile typecheck
 ```
 
-Expected result: Node reports v26, pnpm is at least 10.17.0, Xcode reports an
+Expected result: Node reports v26, pnpm is at least 10.34.10, Xcode reports an
 installed version, at least one iOS Simulator device is available, CocoaPods and
 Watchman respond, and the mobile typecheck passes.
 

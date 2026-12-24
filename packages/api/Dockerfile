@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:26.11.1-slim AS base
+FROM node:26.15.0-slim AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 
-RUN npm install --global pnpm@10.17.0
+RUN npm install --global pnpm@10.34.10
 
 WORKDIR /app
 
